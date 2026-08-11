@@ -1,78 +1,61 @@
-# Laboratorio 3: Predicción de la Progresión de la Diabetes con Regresión Lineal
+# Regresión lineal con datos de diabetes
 
-Este repositorio contiene un notebook que implementa un modelo de **regresión lineal** para predecir la progresión de la diabetes un año después, utilizando el conjunto de datos **Diabetes** incluido en `sklearn`. El análisis incluye la carga de datos, exploración, preprocesamiento, entrenamiento del modelo y evaluación del desempeño.
+En este proyecto usé el conjunto de datos **Diabetes** de scikit-learn para entrenar una regresión lineal. El objetivo fue estimar una medida de progresión de la enfermedad un año después de la medición inicial.
 
----
+## Archivos
 
-## **Contenido del Repositorio**
+- `1_regresion_lineal_diabetes.ipynb`: contiene el análisis, el modelo, las gráficas y las conclusiones.
+- `requirements.txt`: contiene las dependencias del proyecto.
 
-1. **`1_regresion_lineal_diabetes.ipynb`:**  
-   Notebook con el ciclo completo de un modelo de regresión lineal:
-   - Carga y exploración del conjunto de datos.
-   - Preprocesamiento (normalización de características).
-   - Entrenamiento del modelo.
-   - Evaluación del modelo con métricas como RMSE y \( R^2 \).
+## Qué hice
 
-2. **`requirements.txt`:**  
-   Archivo con las dependencias necesarias para ejecutar el notebook.
+1. Cargué los datos y revisé si había valores faltantes.
+2. Exploré la distribución de `target` y sus correlaciones.
+3. Separé 80 % de los datos para entrenamiento y 20 % para prueba.
+4. Entrené una regresión lineal con las diez variables disponibles.
+5. Evalué el modelo con MAE, RMSE y $R^2$.
+6. Comparé valores reales y predicciones, revisé los residuos y analicé los coeficientes.
 
----
+Las variables ya vienen centradas y escaladas en scikit-learn, así que no fue necesario volver a normalizarlas.
 
-## **Requisitos**
+## Resultados
 
-Antes de ejecutar el notebook, asegúrate de tener instaladas las siguientes dependencias:
-- Python 3.8 o superior
-- Bibliotecas enumeradas en `requirements.txt`
+Usé `random_state=42` y dejé 89 observaciones para la prueba. Estos fueron los resultados:
 
----
+| Métrica | Resultado |
+| --- | ---: |
+| MAE | 42.794 |
+| RMSE | 53.853 |
+| $R^2$ | 0.453 |
 
-## **Tutorial para configurar el entorno**
+El modelo explicó aproximadamente 45.3 % de la variación del conjunto de prueba. Me parece una base útil para comparar otros modelos, aunque todavía hay predicciones con bastante error.
 
-### 1. Crear un entorno virtual
-Un entorno virtual te permite mantener aisladas las dependencias del proyecto. Sigue estos pasos:
+## Cómo ejecutarlo
 
-#### En sistemas Windows:
-```bash
-python -m venv venv
+Se necesita Python 3.10 o una versión posterior.
+
+En Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+jupyter lab
 ```
 
-#### En sistemas MacOS/Linux:
-```bash
-python3 -m venv venv
-```
-
-### 2. Activar el entorno virtual
-
-#### En sistemas Windows:
-```bash
-venv\Scripts\activate
-```
-
-#### En sistemas MacOS/Linux:
-```bash
-source venv/bin/activate
-```
-
-Cuando el entorno virtual esté activado, verás un prefijo `(venv)` en tu terminal.
-
----
-
-### 3. Instalar las dependencias
-Este repositorio ya incluye un archivo `requirements.txt` con todas las dependencias necesarias. Una vez que el entorno virtual esté activado, instala las dependencias ejecutando:
+En macOS o Linux:
 
 ```bash
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+jupyter lab
 ```
 
-Esto instalará automáticamente las librerías necesarias, como `pandas`, `scikit-learn`, `seaborn`, y otras.
+Después solo hay que abrir `1_regresion_lineal_diabetes.ipynb` y ejecutar todas las celdas. La división de datos se puede repetir porque usa `random_state=42`.
 
----
+## Nota sobre los resultados
 
-## **Cómo usar los notebooks**
-
-1. Asegúrate de tener el entorno virtual activado.
-2. Inicia Jupyter Lab desde la terminal:
-   ```bash
-   jupyter lab
-   ```
-3. Abre cualquiera de los notebooks (`datos_faltantes.ipynb`, `escalado.ipynb`, `codificacion_variables.ipynb`) y sigue las instrucciones para completar las actividades.
+Los coeficientes muestran relaciones dentro de este conjunto de datos, pero no significan que una variable sea la causa directa de otra. Para seguir mejorando el análisis probaría Ridge, Lasso y validación cruzada.
